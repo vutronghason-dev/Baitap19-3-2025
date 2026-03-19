@@ -1,11 +1,20 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Image, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAuth } from '../../app/_layout'; // Lấy useAuth từ Root Layout
 
 export default function ProfileScreen() {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.replace('/login');
+  };
 
   const MenuItem = ({ icon, title, hasSwitch }: any) => (
     <TouchableOpacity style={styles.menuItem}>
@@ -46,7 +55,7 @@ export default function ProfileScreen() {
         <MenuItem icon="help-circle" title="Help Center" />
       </View>
 
-      <TouchableOpacity style={styles.logoutBtn}>
+      <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
         <Text style={styles.logoutText}>Log Out</Text>
         <Feather name="log-out" size={18} color="#fff" style={{ marginLeft: 10 }} />
       </TouchableOpacity>
